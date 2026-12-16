@@ -131,7 +131,7 @@ function win() {
     w: 6 + r() * 7,
   }));
   sfxWin();
-  say(`Postcard complete in ${fmt(S.seconds)} with ${S.mistakes} mistakes.`);
+  say(`Postcard complete in ${fmt(S.seconds)} with ${S.mistakes} mistake${S.mistakes === 1 ? '' : 's'}.`);
 }
 
 function useHint(now) {
@@ -299,7 +299,7 @@ function wonOverlay(c, now, dt) {
   c.beginPath(); c.roundRect(390, 128, 500, 224, 20); c.stroke();
   text(c, 'Postcard complete!', W / 2, 172, 34, '#ffd166', 'center', 800);
   for (let s = 0; s < 3; s++) star(c, W / 2 - 44 + s * 44, 216, 20, s < (S.wonStars || 1) ? '#ffb703' : 'rgba(255,255,255,0.25)');
-  text(c, `${LEVELS[S.level].name} · ${fmt(S.seconds)} · ${S.mistakes} mistakes · score ${S.score}`,
+  text(c, `${LEVELS[S.level].name} · ${fmt(S.seconds)} · ${S.mistakes} mistake${S.mistakes === 1 ? '' : 's'} · score ${S.score}`,
     W / 2, 254, 16.5, '#fff6e0', 'center', 600, 'Verdana, sans-serif');
   buttons = [
     { id: 'next', ...button(c, 470, 282, 150, S.level < 5 ? 'Next postcard' : 'Play again') },
@@ -435,7 +435,7 @@ function poseShot(n) {
     3: { level: 1, found: [0, 3, 6], score: 1410, seconds: 96, hints: 1, mistakes: 2,
          msg: 'The watering can turned blue. +200 · 4 remaining.' },
     4: { level: 4, found: [0, 1, 2, 3, 4, 5, 6], score: 2380, seconds: 154, hints: 2, mistakes: 1,
-         msg: 'Postcard complete in 02:34 with 1 mistakes.' },
+         msg: 'Postcard complete in 02:34 with 1 mistake.' },
   };
   const pose = poses[n] || poses[1];
   startLevel(pose.level);
